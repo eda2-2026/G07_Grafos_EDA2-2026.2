@@ -1,0 +1,22 @@
+{
+  "shelters": [
+    {"node":"L","capacity":40},
+    {"node":"M","capacity":24},
+    {"node":"N","capacity":16}
+  ],
+  "incidents": [
+    {"id":"CH-104","node":"I","title":"Público no Setor Sudoeste","people":12,"priority":4,"slot":0},
+    {"id":"CH-105","node":"E","title":"Equipe retida no Túnel Oeste","people":6,"priority":3,"slot":1},
+    {"id":"CH-106","node":"C","title":"Apoio à Arquibancada Nordeste","people":8,"priority":2,"slot":2},
+    {"id":"CH-107","node":"K","title":"Transferência do Setor Sudeste","people":10,"priority":1,"slot":3}
+  ],
+  "tasks": [
+    {"id":"radio","name":"Abrir comunicação","needs":[]},
+    {"id":"map","name":"Vistoriar acessos","needs":[]},
+    {"id":"crew","name":"Mobilizar equipe","needs":["radio"]},
+    {"id":"route","name":"Validar rotas seguras","needs":["map"]},
+    {"id":"setup","name":"Preparar abrigos","needs":["radio","map"]},
+    {"id":"move","name":"Liberar evacuação","needs":["crew","route","setup"]},
+    {"id":"count","name":"Conferir ocupação","needs":["move"]}
+  ]
+}
