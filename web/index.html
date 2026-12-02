@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="Simulador de resgate e laboratório de algoritmos de Estruturas de Dados 2.">
+  <title>Operação Arena · Simulador de resgate</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/operation.css">
+  <link rel="stylesheet" href="/styles/lab.css">
+  <script type="module" src="/ui/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <header class="topbar">
+    <div class="header-inner">
+      <a class="brand" href="#operacao">
+        <span class="brand-mark" aria-hidden="true">✚</span>
+        <span>Operação Arena<small>ESTRUTURAS DE DADOS 2</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#operacao" id="nav-ops" aria-current="page">Operação</a>
+        <a href="#laboratorio" id="nav-lab">Laboratório</a>
+      </nav>
+      <span class="demo"><i></i> Cenário fictício</span>
+    </div>
+  </header>
+  <main id="main">
+    <div id="loading" role="status">Carregando o cenário…</div>
+    <section id="operation" aria-labelledby="operation-title" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">SIMULAÇÃO DE RESGATE</p><h1 id="operation-title">Arena Horizonte</h1>
+          <p>Monitore o alagamento, prepare a operação e encaminhe o público a abrigos seguros.</p>
+        </div>
+        <button type="button" class="secondary" id="reset">↻ <span>Reiniciar cenário</span></button>
+      </div>
+      <div class="stat-grid" id="stats"></div>
+      <div class="operation-grid">
+        <section class="panel map-panel" aria-labelledby="map-title">
+          <div class="panel-heading">
+            <div><h2 id="map-title">Mapa operacional</h2><p>Rotas, acessos e avanço da água</p></div>
+            <label class="compact-label">Camada <select id="layer"><option value="routes">Rotas seguras</option><option value="groups">Componentes fortes</option><option value="bridges">Pontes críticas</option></select></label>
+          </div>
+          <div class="map-body" id="map-body">
+            <div class="map-caption"><span>PLANTA DO ESTÁDIO</span><span aria-hidden="true">▲ N</span></div>
+            <div id="map" class="map"></div>
+            <p id="map-text" class="sr-only"></p>
+          </div>
+          <div class="map-footer" aria-label="Legenda do mapa">
+            <span><i class="swatch water-swatch"></i> Alagamento</span>
+            <span><i class="swatch route-swatch"></i> Rota recomendada</span>
+            <span><i class="swatch closed-swatch"></i> Via interditada</span>
+            <span><i class="swatch shelter-swatch"></i> Abrigo</span>
+          </div>
+          <p id="map-detail" class="map-detail" aria-live="polite"></p>
+          <div class="map-controls">
+            <label for="level"><span>Nível da água</span><output id="level-label" for="level"></output></label>
+            <input id="level" type="range" min="0" max="8" step="1">
+            <label for="closure">Interdição manual</label>
+            <div class="row"><select id="closure"></select><button id="toggle-closure" class="secondary" type="button">Interditar</button></div>
+          </div>
+        </section>
+        <aside class="operation-side">
+          <section class="panel" aria-labelledby="queue-title">
+            <div class="panel-heading"><div><h2 id="queue-title">Fila de chamados</h2><p>Ordenada por gravidade e chegada</p></div><span id="queue-count" class="pill"></span></div>
+            <div id="queue" class="queue"></div>
+          </section>
+          <section class="panel" aria-labelledby="route-title">
+            <div class="panel-heading"><div><h2 id="route-title">Encaminhamento</h2><p>Rota BFS e vagas consultadas na AVL</p></div></div>
+            <div id="dispatch"></div>
+          </section>
+        </aside>
+      </div>
+      <div class="operation-grid lower">
+        <section class="panel" id="evacuation-plan" aria-labelledby="plan-title">
+          <div class="panel-heading"><div><h2 id="plan-title">Plano de evacuação</h2><p>Tarefas liberadas conforme os pré-requisitos</p></div><button class="secondary" type="button" id="advance">Concluir próxima</button></div>
+          <div id="plan" class="plan"></div>
+        </section>
+        <section class="panel" aria-labelledby="shelter-title">
+          <div class="panel-heading"><div><h2 id="shelter-title">Capacidade dos abrigos</h2><p>Indexada por vagas livres</p></div></div>
+          <div id="shelters"></div>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="history-title">
+        <div class="panel-heading"><div><h2 id="history-title">Registro de evacuações</h2><p>Chamados encaminhados durante esta simulação</p></div></div>
+        <div id="history"></div>
+      </section>
+    </section>
+    <section id="laboratory" aria-labelledby="lab-title" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">ESTRUTURAS DE DADOS 2</p><h1 id="lab-title">Laboratório de algoritmos</h1>
+          <p>Explore os mesmos dados da operação, compare resultados e acompanhe cada execução.</p>
+        </div>
+        <a class="secondary" href="#operacao">Voltar à operação</a>
+      </div>
+      <div id="lab-tabs" class="lab-tabs" role="tablist" aria-label="Algoritmos"></div>
+      <section id="lab-panel" class="panel lab-panel" role="tabpanel" tabindex="0"></section>
+    </section>
+    <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer">Operação Arena <span>•</span> Projeto acadêmico de Estruturas de Dados 2</footer>
+</body>
+</html>
