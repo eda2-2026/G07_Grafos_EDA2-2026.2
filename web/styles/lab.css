@@ -1,0 +1,28 @@
+.lab-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .85rem; }
+.lab-tabs button { padding-inline: .8rem; }
+.lab-tabs button[aria-selected="true"] { background: #183732; color: var(--mint); border-color: #498b7c; }
+.lab-panel { padding: 1.1rem; display: grid; gap: 1rem; }
+.lab-lead { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; justify-content: space-between; }
+.lab-lead p { margin-top: .3rem; color: var(--muted); }
+.lab-inputs { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; }
+.lab-inputs label { display: grid; gap: .2rem; font-size: .9rem; color: var(--muted); }
+.lab-inputs label:has(input[type="checkbox"]) { display: flex; align-items: center; min-height: 2.5rem; }
+.lab-inputs input[type="number"] { width: 6rem; min-height: 2.5rem; color: var(--text); border: 1px solid var(--line); border-radius: .55rem; padding: .35rem .6rem; background: #101923; }
+.table-scroll { overflow-x: auto; }
+.comparison { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.comparison th, .comparison td { border-bottom: 1px solid var(--line); padding: .55rem .7rem; text-align: left; }
+.comparison th { background: #172634; }
+.comparison tbody th { background: none; }
+.lab-visual { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(13rem, 1fr); gap: .85rem; align-items: start; }
+.lab-visual .map { background: #0b161f; border: 1px solid var(--line); border-radius: .5rem; }
+.trace { display: grid; align-content: start; gap: .45rem; background: #0e1720; padding: .8rem; border: 1px solid var(--line); border-radius: .55rem; }
+.trace p { color: var(--muted); }
+.chips { display: flex; gap: .35rem; flex-wrap: wrap; }
+.chips .pill { white-space: normal; }
+.chips .active { color: var(--mint); border-color: #4f9e8d; }
+.lab-list { margin: 0; padding-left: 1.3rem; }
+.lab-list li { margin: .3rem 0; }
+.trees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.tree { background: #0e1720; border: 1px solid var(--line); border-radius: .55rem; padding: .6rem; overflow: auto; }
+.tree canvas { width: 100%; min-width: 19rem; height: auto; display: block; }
+@media (max-width: 680px) { .lab-visual, .trees { grid-template-columns: 1fr; } .lab-panel { padding: .75rem; } }
