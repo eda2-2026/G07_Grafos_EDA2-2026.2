@@ -2,6 +2,8 @@ import { byId } from './dom.js';
 import { Rescue } from '../model/rescue.js';
 import { OperationView } from './operation.js';
 import { LabView } from './lab.js';
+import { CoordinationView } from './coordination.js';
+import { ScenariosView } from './scenarios.js';
 
 async function readJSON(path) {
   const response = await fetch(path);
@@ -15,19 +17,31 @@ async function run() {
   ]);
   let rescue = new Rescue(stadium, operations);
   const getRescue = () => rescue;
-  const operation = new OperationView(getRescue, () => { rescue = new Rescue(stadium, operations); });
+  const coordination = new CoordinationView(getRescue);
+  const scenarios = new ScenariosView(getRescue);
+  const operation = new OperationView(getRescue, () => {
+    rescue = new Rescue(stadium, operations);
+    coordination.reset();
+    scenarios.reset();
+  });
   const lab = new LabView(getRescue);
+  const views = new Map([
+    ['#operacao', [operation, 'operation', 'nav-ops']],
+    ['#coordenacao', [coordination, 'coordination', 'nav-coordination']],
+    ['#cenarios', [scenarios, 'scenarios', 'nav-scenarios']],
+    ['#laboratorio', [lab, 'laboratory', 'nav-lab']]
+  ]);
   byId('loading').hidden = true;
 
   function update() {
-    const inLab = location.hash === '#laboratorio';
-    byId('operation').hidden = inLab;
-    byId('laboratory').hidden = !inLab;
-    byId('nav-ops').removeAttribute('aria-current');
-    byId('nav-lab').removeAttribute('aria-current');
-    byId(inLab ? 'nav-lab' : 'nav-ops').setAttribute('aria-current', 'page');
-    if (inLab) lab.render();
-    else operation.render();
+    const active = views.get(location.hash) ?? views.get('#operacao');
+    for (const view of views.values()) {
+      const [, section, nav] = view;
+      byId(section).hidden = view !== active;
+      if (view === active) byId(nav).setAttribute('aria-current', 'page');
+      else byId(nav).removeAttribute('aria-current');
+    }
+    active[0].render();
   }
   window.addEventListener('hashchange', () => {
     update();

@@ -20,3 +20,9 @@ Em uma comparação BFS × DFS, uma visita da BFS é uma retirada da fila e uma 
 - **Experimento controlado** usa as mesmas chaves numéricas nas duas árvores. Escolha a quantidade e a ordem de entrada, e opte por remover os múltiplos de três. O laboratório mede altura, rotações por etapa, inversões de cor e visitas em busca pontual. O embaralhamento tem semente fixa.
 
 Em uma evacuação, o sistema confirma o estado do plano, recalcula a rota, ajusta a capacidade do abrigo e retira o chamado da fila. O registro guarda o destino, a lotação encaminhada e o caminho utilizado.
+
+## Coordenação e comparação de cenários
+
+A seleção de equipes filtra as disponíveis com capacidade suficiente e usa BFS para ordenar os trajetos até o chamado. Após a mobilização, a aproximação e a entrega são confirmadas separadamente. Cada ação consulta a rede atual. Enquanto uma missão está em curso, o chamado fica vinculado à equipe. Ao confirmar a entrega, o grupo ocupa vagas e a equipe fica no abrigo até retornar à base ou retomar o atendimento dali. A BFS verifica a rota de retorno e as componentes fortes indicam se base e abrigo têm acesso mútuo.
+
+O comparador constrói redes independentes para as condições atual e alternativa. Para cada uma, copia as vagas livres para uma AVL temporária e percorre os chamados na ordem da fila vermelha e preta. Cada rota prevista consome vagas nessa cópia antes do próximo chamado. A projeção considera circulação e capacidade dos abrigos. A aba de coordenação trata separadamente a disponibilidade e a capacidade das equipes. Aplicar uma alternativa altera o nível e as interdições em conjunto e invalida as etapas de vistoria no plano.

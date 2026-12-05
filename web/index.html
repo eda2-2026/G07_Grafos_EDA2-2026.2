@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/operation.css">
   <link rel="stylesheet" href="/styles/lab.css">
+  <link rel="stylesheet" href="/styles/coordination.css">
   <script type="module" src="/ui/main.js"></script>
 </head>
 <body>
@@ -21,6 +22,8 @@
       </a>
       <nav aria-label="Navegação principal">
         <a href="#operacao" id="nav-ops" aria-current="page">Operação</a>
+        <a href="#coordenacao" id="nav-coordination">Coordenação</a>
+        <a href="#cenarios" id="nav-scenarios">Cenários</a>
         <a href="#laboratorio" id="nav-lab">Laboratório</a>
       </nav>
       <span class="demo"><i></i> Cenário fictício</span>
@@ -85,6 +88,71 @@
       <section class="panel" aria-labelledby="history-title">
         <div class="panel-heading"><div><h2 id="history-title">Registro de evacuações</h2><p>Chamados encaminhados durante esta simulação</p></div></div>
         <div id="history"></div>
+      </section>
+    </section>
+    <section id="coordination" aria-labelledby="coordination-title" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">RESPOSTA OPERACIONAL</p><h1 id="coordination-title">Coordenação de equipes</h1>
+          <p>Registre chamados, mobilize equipes e acompanhe o grupo até um abrigo.</p></div>
+        <a class="secondary" href="#operacao">Ver plano de evacuação</a>
+      </div>
+      <div class="work-grid">
+        <section class="panel" aria-labelledby="assignment-title">
+          <div class="panel-heading"><div><h2 id="assignment-title">Designar atendimento</h2><p>Equipes compatíveis, em ordem de proximidade</p></div></div>
+          <div id="assignment"></div>
+        </section>
+        <section class="panel" aria-labelledby="call-form-title">
+          <div class="panel-heading"><div><h2 id="call-form-title">Novo chamado</h2><p>Adicione uma ocorrência à fila da operação</p></div></div>
+          <form id="call-form" class="extended-body">
+            <label class="field">Descrição <input name="title" required minlength="4" maxlength="80" placeholder="Ex. Grupo retido próximo ao portão"></label>
+            <label class="field">Local <select id="call-node" name="node"></select></label>
+            <div class="form-row">
+              <label class="field">Pessoas <input name="people" type="number" min="1" max="100" step="1" required></label>
+              <label class="field">Gravidade <select id="call-priority" name="priority"></select></label>
+            </div>
+            <div class="row wrap"><button class="primary" type="submit">Registrar chamado</button><p id="call-feedback" class="muted" role="status"></p></div>
+          </form>
+        </section>
+      </div>
+      <h2 class="section-title">Situação das equipes</h2>
+      <div id="team-cards" class="team-grid"></div>
+    </section>
+    <section id="scenarios" aria-labelledby="scenarios-title" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">ANÁLISE DA OPERAÇÃO</p><h1 id="scenarios-title">Comparador de cenários</h1>
+          <p>Teste outro nível de água ou novas interdições antes de aplicar mudanças à operação.</p></div>
+        <button id="scenario-copy" class="secondary" type="button">Copiar condições atuais</button>
+      </div>
+      <div class="work-grid">
+        <section class="panel" aria-labelledby="alternative-title">
+          <div class="panel-heading"><div><h2 id="alternative-title">Condições alternativas</h2><p>As mudanças ficam na comparação até serem aplicadas</p></div></div>
+          <div class="extended-body">
+            <label for="scenario-level">Nível da água <output id="scenario-level-output" for="scenario-level"></output></label>
+            <input id="scenario-level" type="range" min="0" max="8" step="1">
+            <label for="scenario-edge">Passagem</label>
+            <div class="row wrap"><select id="scenario-edge"></select><button id="scenario-toggle" class="secondary" type="button">Testar bloqueio</button></div>
+            <p id="scenario-closures" class="muted"></p>
+            <div><button id="scenario-apply" class="primary" type="button">Aplicar à operação</button></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="impact-title">
+          <div class="panel-heading"><div><h2 id="impact-title">Impacto previsto</h2><p>Vagas distribuídas por prioridade e ordem de chegada</p></div></div>
+          <div id="scenario-metrics" class="extended-body"></div>
+        </section>
+      </div>
+      <div class="work-grid">
+        <section class="panel" aria-labelledby="active-map-title">
+          <div class="panel-heading"><h2 id="active-map-title">Em operação</h2></div>
+          <div id="scenario-live-map" class="map scenario-map" aria-hidden="true"></div>
+        </section>
+        <section class="panel" aria-labelledby="alternative-map-title">
+          <div class="panel-heading"><h2 id="alternative-map-title">Alternativa</h2></div>
+          <div id="scenario-draft-map" class="map scenario-map" aria-hidden="true"></div>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="scenario-routes-title">
+        <div class="panel-heading"><div><h2 id="scenario-routes-title">Encaminhamento por chamado</h2><p>A projeção consome as vagas virtuais a cada grupo, sem alterar os abrigos reais</p></div></div>
+        <div id="scenario-routes" class="extended-body"></div>
       </section>
     </section>
     <section id="laboratory" aria-labelledby="lab-title" hidden>

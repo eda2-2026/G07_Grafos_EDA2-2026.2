@@ -10,6 +10,12 @@
     {"id":"CH-106","node":"C","title":"Apoio à Arquibancada Nordeste","people":8,"priority":2,"slot":2},
     {"id":"CH-107","node":"K","title":"Transferência do Setor Sudeste","people":10,"priority":1,"slot":3}
   ],
+  "teams": [
+    {"id":"ALFA","name":"Equipe Alfa","base":"A","capacity":14},
+    {"id":"BRAVO","name":"Equipe Bravo","base":"H","capacity":10},
+    {"id":"CHARLIE","name":"Equipe Charlie","base":"J","capacity":8},
+    {"id":"DELTA","name":"Equipe Delta","base":"L","capacity":18}
+  ],
   "tasks": [
     {"id":"radio","name":"Abrir comunicação","needs":[]},
     {"id":"map","name":"Vistoriar acessos","needs":[]},

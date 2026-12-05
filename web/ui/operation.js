@@ -115,7 +115,7 @@ export class OperationView {
       el('li', {}, el('strong', {}, network.nodes.get(shelter.node).name), el('span', {}, shelter.free + '/' + shelter.capacity + ' vagas')))));
     byId('history').replaceChildren(rescue.evacuated.length
       ? el('ul', { className: 'history-list' }, rescue.evacuated.map(call => el('li', {},
-        el('strong', {}, call.id + ' · ' + network.nodes.get(call.destination).name), el('span', {}, call.people + ' pessoas'))))
+        el('strong', {}, call.id + ' · ' + network.nodes.get(call.destination).name + (call.team ? ' · ' + call.team : '')), el('span', {}, call.people + ' pessoas'))))
       : el('p', { className: 'empty' }, 'Nenhum grupo evacuado ainda.'));
   }
 
@@ -134,13 +134,14 @@ export class OperationView {
     const route = this.route;
     const routeText = route && route.path.map(id => network.nodes.get(id).name).join(' → ');
     const canMove = rescue.plan.done.has('move');
+    const assigned = rescue.teams.assignedTo(call.id);
     const select = selectOf([4, 3, 2, 1].map(value => [value, priorities[value]]), call.priority, event => {
       rescue.prioritize(call, Number(event.target.value));
       this.render();
       target.querySelector('select')?.focus();
       announce('Prioridade do chamado atualizada.');
     }, 'Prioridade do chamado');
-    const evacuate = el('button', { type: 'button', className: 'primary', disabled: !canMove || !route, click: () => {
+    const evacuate = el('button', { type: 'button', className: 'primary', disabled: !canMove || !route || Boolean(assigned), click: () => {
       const result = rescue.dispatch(call);
       if (!result) return;
       this.render();
@@ -150,6 +151,7 @@ export class OperationView {
     target.replaceChildren(el('div', { className: 'dispatch-body' },
       el('p', {}, el('strong', {}, route ? network.nodes.get(route.shelter.node).name : 'Sem rota segura para este grupo')),
       el('p', { className: 'muted' }, route ? route.path.length - 1 + ' trechos · ' + routeText : 'Verifique o nível da água, as interdições e a capacidade dos abrigos.'),
+      ...(assigned ? [el('p', { className: 'muted' }, assigned.name + ' mobilizada. Acompanhe em ', el('a', { href: '#coordenacao' }, 'Coordenação'), '.')] : []),
       ...(!canMove ? [el('p', { className: 'muted' }, 'Conclua a etapa “Liberar evacuação” no ',
         el('a', { href: '#evacuation-plan', click: event => {
           event.preventDefault();

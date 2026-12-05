@@ -50,7 +50,7 @@ Demonstrar o uso prático de **grafos e árvores balanceadas** na disciplina **E
 
 A **Operação Arena** simula o resgate do público na **Arena Horizonte**. A planta fictícia tem **672 células, 16 locais, 23 passagens, três abrigos e quatro chamados**. O avanço da água interdita passagens, modifica as rotas e exige que o plano de evacuação seja atualizado.
 
-O painel reúne mapa, fila de chamados, capacidade dos abrigos e histórico da operação. O **Laboratório de Algoritmos** recebe o estado da simulação e oferece comparações reproduzíveis com até 4.096 chaves nas árvores.
+O painel reúne mapa, fila de chamados, capacidade dos abrigos e histórico da operação. Em **Coordenação**, quatro equipes partem de bases diferentes, atendem chamados e voltam à base ou ficam disponíveis no abrigo. Em **Cenários**, compare mudanças de nível ou interdições antes de aplicar as condições. O **Laboratório de Algoritmos** recebe o estado da simulação e oferece comparações reproduzíveis com até 4.096 chaves nas árvores.
 
 <div align="center">
   <h2>👩🏾‍💻 Funcionalidades</h2>
@@ -62,6 +62,8 @@ O painel reúne mapa, fila de chamados, capacidade dos abrigos e histórico da o
 - 🆘 Chamados ordenados por gravidade e chegada, com mudança de prioridade.
 - 🏥 Busca de abrigos com vagas suficientes e atualização de capacidade após a evacuação.
 - ✅ Plano com pré-requisitos, etapas paralelas e registro de encaminhamentos.
+- 📻 Cadastro de chamados e coordenação de missões com capacidade, trajeto de aproximação, retirada e retorno.
+- 📋 Comparação de cenários com bloqueios independentes, rotas previstas e distribuição de vagas por prioridade.
 - 🔬 Laboratório com sete painéis, comparação BFS × DFS e navegação pela ordem de visitas.
 - 🧭 Camadas de pontes críticas, componentes fortes e grafo condensado.
 - ⚖️ Comparação AVL × vermelha e preta com ordens de entrada, remoções e métricas de balanceamento.
@@ -125,7 +127,7 @@ Em qualquer plataforma com Node.js, também é possível usar `node server.mjs -
 | Servidor | Node.js, endereço local `127.0.0.1`, porta padrão `8000` |
 | Interface | HTML, CSS e JavaScript servidos pelo mesmo processo |
 | Planta | `web/data/stadium.json` contém locais, passagens, altitudes e infiltrações |
-| Operação | `web/data/operations.json` contém abrigos, chamados e tarefas |
+| Operação | `web/data/operations.json` contém abrigos, chamados, equipes e tarefas |
 | Estado | Mantido na aba durante a simulação e restaurado ao recarregar |
 | Dependências | Node.js 22+ |
 
@@ -174,7 +176,7 @@ As estruturas são implementadas em JavaScript e usadas tanto no painel quanto n
 │   ├── model/               # Rede de circulação, plano e operação
 │   ├── styles/              # Estilos do painel e do laboratório
 │   └── ui/                  # Interface, mapa e visualizações
-├── docs/                    # Algoritmos e roteiro de apresentação
+├── docs/                    # Detalhes dos algoritmos
 └── tests/                   # Testes de grafos, árvores e operação
 ```
 
@@ -186,11 +188,13 @@ As estruturas são implementadas em JavaScript e usadas tanto no painel quanto n
 node --test
 ```
 
-A suíte verifica caminhos mínimos, retrocesso da DFS, pontes, barreiras de alagamento, componentes, dependências circulares e o fluxo de evacuação. A verificação das árvores executa 3.000 atualizações determinísticas, conferindo os invariantes após cada uma.
+A suíte verifica caminhos mínimos, retrocesso da DFS, pontes, alagamento, componentes, dependências circulares, coordenação de equipes e projeções de cenários. A verificação das árvores executa 3.000 atualizações determinísticas, conferindo os invariantes após cada uma.
 
 ## 🎥 Apresentação
 
-[Roteiro de demonstração](docs/roteiro.md)
+<div align="center">
+  <img src="https://img.shields.io/badge/YouTube-Apresenta%C3%A7%C3%A3o-red?style=for-the-badge&logo=youtube&logoColor=white" alt="Apresentação no YouTube">
+</div>
 
 <div align="center">
   <h2>👩‍💻 Contribuidores</h2>
