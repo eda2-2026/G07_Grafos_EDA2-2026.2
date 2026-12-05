@@ -92,9 +92,25 @@ O servidor e os testes usam módulos nativos do Node.js. A interface usa HTML, C
 
 ### 1. Pré-requisito
 
-Use **Node.js 22 ou superior**. No Windows, o script verifica a versão instalada e tenta instalar o Node.js LTS via WinGet quando necessário. Em outros sistemas, instale pelo site oficial. [Node.js](https://nodejs.org/)
+Use **Node.js 22 ou superior**. No Windows, o script opcional verifica a versão instalada e tenta instalar o Node.js LTS via WinGet quando necessário. [Node.js](https://nodejs.org/)
 
-### 2. Executar com um comando
+### 2. Iniciar e parar no terminal
+
+Os mesmos comandos funcionam no Windows, macOS e Linux. Na pasta do projeto, inicie o servidor em segundo plano.
+
+```sh
+npm run up
+```
+
+Abra **http://127.0.0.1:8000** ou o endereço exibido pelo comando. Para parar o servidor, rode na mesma pasta:
+
+```sh
+npm run down
+```
+
+Também é possível usar `node scripts/arena.mjs up` e `node scripts/arena.mjs down` diretamente. Para rodar em primeiro plano, use `npm start` ou `node server.mjs` e encerre com `Ctrl+C`.
+
+### Opção para Windows
 
 No PowerShell, na pasta do projeto:
 
@@ -102,7 +118,7 @@ No PowerShell, na pasta do projeto:
 .\iniciar.ps1
 ```
 
-O script abre **http://127.0.0.1:8000** no navegador. Para encerrar:
+O script abre o endereço no navegador. Para encerrar:
 
 ```powershell
 .\parar.ps1
@@ -111,6 +127,10 @@ O script abre **http://127.0.0.1:8000** no navegador. Para encerrar:
 Se o PowerShell bloquear scripts locais, execute `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar.ps1` e use o mesmo formato com `parar.ps1` para encerrar.
 
 ### Porta alternativa
+
+```sh
+npm run up -- --port 8080
+```
 
 ```powershell
 .\iniciar.ps1 -Port 8080
@@ -133,9 +153,11 @@ Em qualquer plataforma com Node.js, também é possível usar `node server.mjs -
 
 | Comando | O que faz |
 | --- | --- |
-| `.\iniciar.ps1` | Inicia e abre no navegador |
+| `npm run up` | Inicia em segundo plano e mostra o endereço |
+| `npm run down` | Encerra a instância em segundo plano |
+| `.\iniciar.ps1` | Inicia e abre no navegador no Windows |
 | `.\iniciar.ps1 -Port 8080 -NoBrowser` | Usa outra porta sem abrir uma aba |
-| `.\parar.ps1` | Encerra a instância iniciada pelo script |
+| `.\parar.ps1` | Encerra a instância em segundo plano no Windows |
 | `npm start` | Inicia em primeiro plano |
 | `node --test` | Executa os testes automatizados |
 
@@ -169,7 +191,7 @@ As estruturas são implementadas em JavaScript e usadas tanto no painel quanto n
 ├── iniciar.ps1              # Inicia e abre a aplicação no Windows
 ├── parar.ps1                # Encerra a execução gerenciada
 ├── server.mjs               # Servidor HTTP local
-├── scripts/                 # Controle do processo e da instância
+├── scripts/                 # Comandos portáveis e apoio ao PowerShell
 ├── web/
 │   ├── algorithms/          # Grafos e árvores balanceadas
 │   ├── data/                # Planta e cenário em JSON
@@ -188,7 +210,7 @@ As estruturas são implementadas em JavaScript e usadas tanto no painel quanto n
 node --test
 ```
 
-A suíte verifica caminhos mínimos, retrocesso da DFS, pontes, alagamento, componentes, dependências circulares, coordenação de equipes e projeções de cenários. A verificação das árvores executa 3.000 atualizações determinísticas, conferindo os invariantes após cada uma.
+A suíte testa o ciclo completo de inicialização e parada, conflito de portas, carregamento dos arquivos da interface e dados do cenário. Ela compara os caminhos e componentes da planta em todos os níveis de água, testa dependências circulares, coordenação de equipes e projeções, e verifica os invariantes das árvores após cada uma de 3.000 atualizações determinísticas.
 
 ## 🎥 Apresentação
 

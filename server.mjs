@@ -9,7 +9,7 @@ const host = '127.0.0.1';
 const args = process.argv.slice(2);
 const port = args.length ? Number(args[1]) : 8000;
 if (args.length && (args.length !== 2 || args[0] !== '--port' ||
-    !Number.isInteger(port) || port < 1 || port > 65535)) {
+    !/^\d+$/.test(args[1]) || !Number.isInteger(port) || port < 0 || port > 65535)) {
   console.error('Uso: node server.mjs [--port 8000]');
   process.exit(2);
 }
@@ -65,5 +65,21 @@ const server = createServer(async (req, res) => {
 server.on('error', error => {
   console.error(error.code === 'EADDRINUSE' ? 'A porta ' + port + ' está em uso.' : error.message);
   process.exitCode = 1;
+  if (process.connected) process.disconnect();
 });
-server.listen(port, host, () => console.log('Operação Arena em http://' + host + ':' + port));
+// An instance started in the background exits if the launcher fails before saving its state.
+if (process.send) {
+  const closeAbandonedServer = () => server.close();
+  process.once('disconnect', closeAbandonedServer);
+  process.once('message', message => {
+    if (message !== 'keep-running') return;
+    process.off('disconnect', closeAbandonedServer);
+    process.disconnect();
+  });
+}
+
+server.listen(port, host, () => {
+  const address = server.address();
+  console.log('Operação Arena em http://' + host + ':' + address.port);
+  process.send?.({ port: address.port });
+});
