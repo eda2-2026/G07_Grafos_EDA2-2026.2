@@ -215,7 +215,9 @@ A suíte testa o ciclo completo de inicialização e parada, conflito de portas,
 ## 🎥 Apresentação
 
 <div align="center">
-  <img src="https://img.shields.io/badge/YouTube-Apresenta%C3%A7%C3%A3o-red?style=for-the-badge&logo=youtube&logoColor=white" alt="Apresentação no YouTube">
+  <a href="https://youtu.be/rCRHLSz4-RE" target="_blank">
+    <img src="https://img.shields.io/badge/YouTube-Apresenta%C3%A7%C3%A3o-red?style=for-the-badge&logo=youtube&logoColor=white" alt="Apresentação no YouTube">
+  </a>
 </div>
 
 <div align="center">
